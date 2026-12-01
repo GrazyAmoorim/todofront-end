@@ -1,6 +1,6 @@
 // ===== Configuração =====
 // Troque pela URL do seu backend na Vercel (sem barra no final)
-const API_PRODUCAO = 'https://SEU-BACKEND.vercel.app';
+const API_PRODUCAO = 'https://todo-backend-m5i3-2btyv2j3m-grazyamoorims-projects.vercel.app';
 const API_URL = ['localhost', '127.0.0.1'].includes(location.hostname)
   ? 'http://localhost:3000'
   : API_PRODUCAO;
