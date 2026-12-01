@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu caderno de tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="folha">
+    <header class="topo">
+      <h1><span class="marca-texto">Minhas tarefas</span></h1>
+      <p class="subtitulo">Anote, cole, risque. Uma coisa de cada vez.</p>
+    </header>
+
+    <form id="form-nova" class="nova">
+      <label for="titulo">O que precisa ser feito?</label>
+      <input id="titulo" name="titulo" maxlength="120" placeholder="Ex.: estudar para a prova de banco de dados" required>
+
+      <label for="descricao">Detalhes (opcional)</label>
+      <textarea id="descricao" name="descricao" maxlength="500" rows="2" placeholder="Algum lembrete para esse post-it?"></textarea>
+
+      <div class="linha-form">
+        <fieldset class="cores">
+          <legend>Cor do post-it</legend>
+          <label class="cor amarelo"><input type="radio" name="cor" value="amarelo" checked><span></span></label>
+          <label class="cor rosa"><input type="radio" name="cor" value="rosa"><span></span></label>
+          <label class="cor azul"><input type="radio" name="cor" value="azul"><span></span></label>
+          <label class="cor verde"><input type="radio" name="cor" value="verde"><span></span></label>
+        </fieldset>
+        <button type="submit" class="botao-principal">Colar no caderno</button>
+      </div>
+    </form>
+
+    <nav class="filtros" aria-label="Filtrar tarefas">
+      <button class="filtro ativo" data-filtro="todas">Todas</button>
+      <button class="filtro" data-filtro="pendentes">A fazer</button>
+      <button class="filtro" data-filtro="concluidas">Feitas</button>
+      <span id="contador" class="contador"></span>
+    </nav>
+
+    <p id="mensagem" class="mensagem" role="status"></p>
+    <section id="lista" class="lista" aria-live="polite"></section>
+  </main>
+
+  <dialog id="dialogo">
+    <form id="form-editar" method="dialog">
+      <h2>Editar post-it</h2>
+      <label for="edit-titulo">Título</label>
+      <input id="edit-titulo" maxlength="120" required>
+      <label for="edit-descricao">Detalhes</label>
+      <textarea id="edit-descricao" maxlength="500" rows="3"></textarea>
+      <fieldset class="cores">
+        <legend>Cor</legend>
+        <label class="cor amarelo"><input type="radio" name="edit-cor" value="amarelo"><span></span></label>
+        <label class="cor rosa"><input type="radio" name="edit-cor" value="rosa"><span></span></label>
+        <label class="cor azul"><input type="radio" name="edit-cor" value="azul"><span></span></label>
+        <label class="cor verde"><input type="radio" name="edit-cor" value="verde"><span></span></label>
+      </fieldset>
+      <div class="acoes-dialogo">
+        <button type="button" id="cancelar-edicao" class="botao-secundario">Cancelar</button>
+        <button type="submit" class="botao-principal">Salvar alterações</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
